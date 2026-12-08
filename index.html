@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Peça seu hambúrguer favorito na The Burger Belém. Delivery, combos e muito sabor.">
+  <title>The Burger Belém | Hamburgueria Tradicional</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topbar">🍔 O sabor que Belém merece • Peça agora e receba em casa</div>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="The Burger Belém - início"><img src="assets/logo.webp" alt="The Burger Belém"></a>
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a><a href="#cardapio">Cardápio</a><a href="#combos">Combos</a><a href="#horarios">Horários</a><a href="#entrega">Entrega</a>
+    </nav>
+    <button class="cart-button" id="open-cart" aria-label="Abrir carrinho">🛒 <span>Meu pedido</span><b id="cart-count">0</b></button>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <span class="eyebrow">HAMBÚRGUERIA • DESDE 2021</span>
+        <h1>O verdadeiro sabor<br><em>do hambúrguer.</em></h1>
+        <p>Hambúrguer artesanal, ingredientes selecionados e aquele sabor que conquista no primeiro mordida.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#cardapio">Fazer meu pedido <span>→</span></a><a class="text-link" href="#combos">Ver combos</a></div>
+        <div class="hero-note"><span>★ ★ ★ ★ ★</span> Feito com qualidade e tradição</div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-ring"></div>
+        <img class="hero-burger" src="https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=900&q=85" alt="Hamburguer artesanal com queijo, bacon e vegetais" loading="eager">
+        <div class="floating-tag">PREPARADO<br><strong>NA HORA!</strong></div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span>🍔</span><p><strong>Artesanal</strong><small>Feito na hora</small></p></div>
+      <div><span>🛵</span><p><strong>Delivery</strong><small>Receba em casa</small></p></div>
+      <div><span>🔥</span><p><strong>Sabor de verdade</strong><small>Ingredientes selecionados</small></p></div>
+      <div><span>💳</span><p><strong>Pagamento fácil</strong><small>Combine no WhatsApp</small></p></div>
+    </section>
+
+    <section class="section menu-section" id="cardapio">
+      <div class="section-heading"><div><span class="eyebrow">ESCOLHA O SEU FAVORITO</span><h2>Nosso <em>cardápio</em></h2></div><p>Seu próximo hambúrguer favorito está aqui.</p></div>
+      <div class="filters" id="filters">
+        <button class="filter active" data-filter="todos">Todos</button>
+        <button class="filter" data-filter="hamburguer">Hambúrgueres</button>
+        <button class="filter" data-filter="combo">Combos</button>
+        <button class="filter" data-filter="acompanhamento">Acompanhamentos</button>
+        <button class="filter" data-filter="bebida">Bebidas</button>
+      </div>
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="combo-banner" id="combos">
+      <div><span class="eyebrow">É MAIS SABOR, É MAIS VANTAGEM</span><h2>Seu burger + acompanhamento + bebida.<br><em>Vá de combo!</em></h2><p>Monte seu pedido e aproveite para adicionar extras ao seu lanche.</p><a class="btn btn-light" href="#cardapio" id="combo-cta">Escolher meu combo →</a></div>
+      <div class="combo-graphic"><span>🍟</span><span>🍔</span><span>🥤</span><small>COMBO PERFEITO</small></div>
+    </section>
+
+    <section class="birthday-section" id="aniversariante">
+      <div class="birthday-art" aria-hidden="true"><span>🎂</span><span>🎁</span><div>🍔</div></div>
+      <div class="birthday-copy">
+        <span class="eyebrow">SEU MÊS, SUA COMEMORAÇÃO</span>
+        <h2>Fez aniversário?<br><em>O burger é por nossa conta!</em></h2>
+        <p>No mês do seu aniversário, você ganha um hambúrguer para comemorar com a gente. Chame nossa equipe e consulte os detalhes da promoção.</p>
+        <a class="btn btn-gold" href="https://wa.me/5591989388361?text=Oi%21%20Quero%20saber%20como%20ganhar%20meu%20hamb%C3%BArguer%20de%20anivers%C3%A1rio." target="_blank" rel="noopener">Quero meu burger grátis <span>→</span></a>
+      </div>
+      <span class="birthday-stamp">PARABÉNS<br><strong>🍔</strong></span>
+    </section>
+
+    <section class="section hours-section" id="horarios">
+      <div class="hours-copy"><span class="eyebrow">PODE CHEGAR!</span><h2>Estamos <em>abertos</em></h2><p>Hambúrguer quentinho e feito na hora, todas as noites.</p></div>
+      <div class="hours-card"><span class="hours-icon" aria-hidden="true">◷</span><div><strong>Segunda a sábado</strong><span>Das 18h à meia-noite</span></div><b class="hours-status"><i></i> Funcionamento</b></div>
+    </section>
+    <section class="section delivery-section" id="entrega">
+      <div class="delivery-copy"><span class="eyebrow">SIMPLES E RÁPIDO</span><h2>Do nosso preparo<br><em>até sua porta.</em></h2><p>Escolha seus produtos, informe onde deseja receber e finalize seu pedido pelo WhatsApp.</p></div>
+      <div class="delivery-steps"><div><b>01</b><span>🛒</span><strong>Monte seu pedido</strong><small>Escolha seus favoritos e combos.</small></div><div><b>02</b><span>📍</span><strong>Informe o endereço</strong><small>Selecione delivery ou retirada.</small></div><div><b>03</b><span>💬</span><strong>Finalize no WhatsApp</strong><small>Confirme os detalhes com a equipe.</small></div></div>
+    </section>
+  </main>
+
+  <footer class="footer"><img src="assets/logo.webp" alt="The Burger Belém"><p>Hamburgueria tradicional • Belém, Pará</p><p><a href="https://www.instagram.com/theburger.belem/" target="_blank" rel="noopener noreferrer">Tamb&eacute;m estamos no Instagram</a> · <a href="financeiro.html">Área administrativa</a></p><small>© <span id="year"></span> The Burger Belém. Todos os direitos reservados.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Seu carrinho" aria-hidden="true">
+    <div class="drawer-head"><div><span class="eyebrow">SEU PEDIDO</span><h2>Carrinho <em>de compras</em></h2></div><button class="close-cart" id="close-cart" aria-label="Fechar carrinho">×</button></div>
+    <div class="cart-items" id="cart-items"><div class="empty-cart">Seu carrinho está vazio. Que tal escolher um burger? 🍔</div></div>
+    <div class="cart-bottom">
+      <div class="subtotal"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <p class="cart-hint">A taxa de entrega será confirmada pela nossa equipe.</p>
+      <form id="checkout-form">
+        <label>Como deseja receber?</label>
+        <div class="choice-row"><label class="choice"><input type="radio" name="fulfillment" value="Delivery" checked> Delivery</label><label class="choice"><input type="radio" name="fulfillment" value="Retirada"> Retirada</label></div>
+        <div id="address-fields">
+          <label for="customer-address">Endereço para entrega</label><input id="customer-address" type="text" placeholder="Rua, número, bairro e complemento">
+          <label for="reference">Ponto de referência (opcional)</label><input id="reference" type="text" placeholder="Ex.: próximo à praça...">
+        </div>
+        <label for="customer-name">Seu nome</label><input id="customer-name" type="text" placeholder="Como podemos te chamar?" required>
+        <label for="customer-note">Observações (opcional)</label><textarea id="customer-note" rows="2" placeholder="Retirar algum ingrediente? Alguma observação?"></textarea>
+        <button class="btn btn-gold checkout" type="submit">Finalizar pelo WhatsApp <span>↗</span></button>
+      </form>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="order-notice" id="order-notice" role="status" aria-live="polite">
+    <span class="order-notice-icon" aria-hidden="true">🍔</span>
+    <span><strong>10 pessoas já pediram</strong><small>Peça o seu também!</small></span>
+    <button class="order-notice-close" id="close-order-notice" aria-label="Fechar notificação">×</button>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0b"><title>Financeiro | The Burger Belém</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="financeiro.css">
+</head>
+<body>
+  <header class="top"><a class="brand" href="index.html"><img src="assets/logo.webp" alt="The Burger Belém"><span>THE BURGER <small>BELÉM · ADMIN</small></span></a><a class="back" href="index.html">← Voltar à loja</a></header>
+  <section class="login-screen" id="login-screen">
+    <form class="login-card" id="login-form">
+      <img src="assets/logo.webp" alt="The Burger Belém">
+      <span class="eyebrow">ÁREA RESTRITA</span>
+      <h1>Acesso <em>financeiro</em></h1>
+      <p>Digite sua senha para abrir o painel administrativo.</p>
+      <label for="admin-password">Senha</label>
+      <input id="admin-password" type="password" autocomplete="current-password" placeholder="Sua senha" required>
+      <button class="button gold" type="submit">Entrar no financeiro</button>
+      <small id="login-error" class="login-error" role="alert" hidden>Senha incorreta. Tente novamente.</small>
+      <a class="login-back" href="index.html">← Voltar à loja</a>
+    </form>
+  </section>
+  <main class="wrap" id="admin-content" hidden>
+    <div class="heading"><div><span class="eyebrow">GESTÃO · FINANCEIRO</span><h1>Visão <em>financeira</em></h1><p>Pedidos, fornecedores e custos de produção no período selecionado.</p></div><div class="actions"><button id="export-csv" class="button secondary">Exportar pedidos CSV</button><button id="export-expenses" class="button secondary">Exportar gastos CSV</button><button id="export-json" class="button gold">Exportar JSON</button><button id="logout" class="button secondary" type="button">Sair</button></div></div>
+    <div class="notice"><b>Base local deste navegador.</b> Os pedidos iniciados pelo site aparecem como pendentes até serem confirmados. Para consolidar dados entre dispositivos e alimentar o Power BI automaticamente, será necessário conectar um backend ou banco de dados.</div>
+    <section class="filters"><label>De <input id="date-from" type="date"></label><label>Até <input id="date-to" type="date"></label><label>Status <select id="status-filter"><option value="todos">Todos</option><option value="confirmado">Confirmados</option><option value="pendente_confirmacao">Pendentes</option><option value="cancelado">Cancelados</option></select></label><button id="clear-filter" class="button secondary">Limpar</button></section>
+    <section class="metrics">
+      <article class="metric"><span>Vendas confirmadas</span><strong id="revenue">R$ 0,00</strong><small>Pedidos confirmados no período</small></article>
+      <article class="metric"><span>Pedidos confirmados</span><strong id="confirmed-count">0</strong><small>Vendas válidas</small></article>
+      <article class="metric"><span>Ticket médio</span><strong id="ticket">R$ 0,00</strong><small>Vendas ÷ pedidos confirmados</small></article>
+      <article class="metric"><span>Pendentes</span><strong id="pending-count">0</strong><small>Precisam de confirmação</small></article>
+    </section>
+    <section class="panel chart-panel"><div class="panel-title"><div><h2>Vendas por dia</h2><p>Valores de pedidos confirmados</p></div><span class="legend"><i></i> Receita</span></div><div id="chart" class="chart" aria-label="Gráfico de vendas por dia"></div></section>
+    <section class="panel chart-panel"><div class="panel-title"><div><h2>Vendas por mês</h2><p>Receita dos pedidos confirmados no histórico</p></div><span class="legend"><i></i> Receita mensal</span></div><div id="monthly-highlights" class="monthly-highlights" aria-live="polite"></div><div id="monthly-chart" class="chart monthly-chart" aria-label="Gráfico de receita por mês"></div></section>
+    <section class="panel"><div class="panel-title"><div><h2>Pedidos</h2><p id="orders-summary">0 registros</p></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Pedido</th><th>Cliente</th><th>Recebimento</th><th>Pagamento</th><th>Status</th><th>Total</th><th>Ação</th></tr></thead><tbody id="orders-body"></tbody></table></div><div id="empty" class="empty" hidden>Nenhum pedido no período. Os pedidos enviados pelo checkout deste navegador aparecerão aqui.</div></section>
+    <section class="panel costs-panel">
+      <div class="panel-title"><div><h2>Fornecedores e custos de produção</h2><p>Registre ingredientes e materiais usados para preparar os hambúrgueres.</p></div></div>
+      <div class="cost-summary"><span>Gastos no período</span><strong id="cost-total">R$ 0,00</strong><small id="cost-count">0 lançamentos</small></div>
+      <form id="expense-form" class="expense-form">
+        <label>Data<input name="date" type="date" required></label>
+        <label>Fornecedor<input name="supplier" maxlength="100" placeholder="Nome do fornecedor" required></label>
+        <label>Material / ingrediente<input name="material" maxlength="100" placeholder="Ex.: pão, carne, queijo" required></label>
+        <label>Quantidade<input name="quantity" type="number" min="0.01" step="0.01" placeholder="1" required></label>
+        <label>Unidade<input name="unit" maxlength="20" placeholder="kg, un., pacote" required></label>
+        <label>Custo total (R$)<input name="amount" type="number" min="0.01" step="0.01" placeholder="0,00" required></label>
+        <label class="expense-notes">Observação<input name="notes" maxlength="200" placeholder="Opcional"></label>
+        <button class="button gold" type="submit">Adicionar gasto</button>
+      </form>
+      <div class="table-wrap"><table><thead><tr><th>Data</th><th>Fornecedor</th><th>Material / ingrediente</th><th>Quantidade</th><th>Custo</th><th>Observação</th><th>Ação</th></tr></thead><tbody id="expenses-body"></tbody></table></div>
+      <div id="expenses-empty" class="empty" hidden>Nenhum gasto registrado no período selecionado.</div>
+    </section>
+    <p class="footnote">Os dados ficam no armazenamento local do navegador. Exporte cópias regularmente. O CSV de pedidos usa uma linha por item para facilitar análises no Power BI. Os custos são registrados separadamente.</p>
+  </main>
+  <script src="financeiro.js"></script>
+</body>
+</html>
